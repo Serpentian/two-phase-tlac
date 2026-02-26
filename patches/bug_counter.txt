@@ -1,0 +1,125 @@
+./run_pipeline_until_fail.sh
+=== pipeline run #1 ===
+# Clean up
+Cleanup: ['rm-0.ndjson', 'rm-1.ndjson', 'rm-2.ndjson', 'rm-3.ndjson', 'tm.ndjson']
+# Start implementation.
+
+--- Run server ---
+--- Run TM client ---
+--- Run RM clients ---
+RM rm-0 WORKING - 10 ms
+RM rm-1 WORKING - 30 ms
+RM rm-2 WORKING - 50 ms
+RM rm-3 WORKING - 70 ms
+RM rm-0 sent Prepared
+   Message sent: rm-0;tm;Prepared;0
+TM received Prepared from rm-0 => {rm-0}
+-- RM rm-0 received TIMEOUT
+   Message sent: rm-0;tm;Prepared;0
+RM rm-0 sent Prepared
+   Message sent: rm-1;tm;Prepared;0
+RM rm-1 sent Prepared
+TM received Prepared from rm-0 => {rm-0, rm-0}
+TM received Prepared from rm-1 => {rm-0, rm-0, rm-1}
+-- RM rm-0 received TIMEOUT
+   Message sent: rm-0;tm;Prepared;0
+RM rm-0 sent Prepared
+   Message sent: rm-2;tm;Prepared;0
+RM rm-2 sent Prepared
+TM received Prepared from rm-0 => {rm-0, rm-0, rm-1, rm-0}
+   Message sent: tm;rm-0;Commit;0
+   Message sent: tm;rm-1;Commit;0
+   Message sent: tm;rm-2;Commit;0
+   Message sent: tm;rm-3;Commit;0
+TM sent Commits
+-- TM  shutdown
+RM rm-1 received: Commit from tm (state=committed)
+-- RM rm-1 shutdown
+RM rm-0 received: Commit from tm (state=committed)
+-- RM rm-0 shutdown
+RM rm-2 received: Commit from tm (state=committed)
+-- RM rm-2 shutdown
+   Message sent: rm-3;tm;Prepared;0
+RM rm-3 sent Prepared
+RM rm-3 received: Commit from tm (state=committed)
+-- RM rm-3 shutdown
+# Merge traces.
+
+# Start TLA+ trace spec.
+
+TLC2 Version 2.18 of Day Month 20?? (rev: 5b3286b)
+Running breadth-first search Model-Checking with fp 108 and seed -2162160433779678903 with 1 worker on 6 cores with 7116MB heap and 64MB offheap memory [pid: 332985] (Linux 6.19.3 amd64, N/A 17.0.18 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/serpentian/Programming/univer/two-phase-tlac/spec/TwoPhaseTrace.tla (file:/home/serpentian/Programming/univer/two-phase-tlac/tools/../spec/TwoPhaseTrace.tla)
+Parsing file /tmp/tlc-9764496627608340908/TLC.tla (jar:file:/nix/store/8ikbfrcl0b40jazhyfw1z6sq6hgz3slx-tlaplus-jars-1.8.0/toolbox/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-9764496627608340908/Sequences.tla (jar:file:/nix/store/8ikbfrcl0b40jazhyfw1z6sq6hgz3slx-tlaplus-jars-1.8.0/toolbox/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-9764496627608340908/SequencesExt.tla (jar:file:/nix/store/8ikbfrcl0b40jazhyfw1z6sq6hgz3slx-tlaplus-jars-1.8.0/toolbox/CommunityModules-deps.jar!/SequencesExt.tla)
+Parsing file /tmp/tlc-9764496627608340908/Naturals.tla (jar:file:/nix/store/8ikbfrcl0b40jazhyfw1z6sq6hgz3slx-tlaplus-jars-1.8.0/toolbox/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-9764496627608340908/FiniteSets.tla (jar:file:/nix/store/8ikbfrcl0b40jazhyfw1z6sq6hgz3slx-tlaplus-jars-1.8.0/toolbox/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-9764496627608340908/Bags.tla (jar:file:/nix/store/8ikbfrcl0b40jazhyfw1z6sq6hgz3slx-tlaplus-jars-1.8.0/toolbox/tla2tools.jar!/tla2sany/StandardModules/Bags.tla)
+Parsing file /tmp/tlc-9764496627608340908/Json.tla (jar:file:/nix/store/8ikbfrcl0b40jazhyfw1z6sq6hgz3slx-tlaplus-jars-1.8.0/toolbox/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file /tmp/tlc-9764496627608340908/IOUtils.tla (jar:file:/nix/store/8ikbfrcl0b40jazhyfw1z6sq6hgz3slx-tlaplus-jars-1.8.0/toolbox/CommunityModules-deps.jar!/IOUtils.tla)
+Parsing file /home/serpentian/Programming/univer/two-phase-tlac/spec/TwoPhase.tla (file:/home/serpentian/Programming/univer/two-phase-tlac/tools/../spec/TwoPhase.tla)
+Parsing file /home/serpentian/Programming/univer/two-phase-tlac/spec/TVOperators.tla (file:/home/serpentian/Programming/univer/two-phase-tlac/tools/../spec/TVOperators.tla)
+Parsing file /home/serpentian/Programming/univer/two-phase-tlac/spec/TraceSpec.tla (file:/home/serpentian/Programming/univer/two-phase-tlac/tools/../spec/TraceSpec.tla)
+Parsing file /tmp/tlc-9764496627608340908/FiniteSetsExt.tla (jar:file:/nix/store/8ikbfrcl0b40jazhyfw1z6sq6hgz3slx-tlaplus-jars-1.8.0/toolbox/CommunityModules-deps.jar!/FiniteSetsExt.tla)
+Parsing file /tmp/tlc-9764496627608340908/Folds.tla (jar:file:/nix/store/8ikbfrcl0b40jazhyfw1z6sq6hgz3slx-tlaplus-jars-1.8.0/toolbox/CommunityModules-deps.jar!/Folds.tla)
+Parsing file /tmp/tlc-9764496627608340908/Functions.tla (jar:file:/nix/store/8ikbfrcl0b40jazhyfw1z6sq6hgz3slx-tlaplus-jars-1.8.0/toolbox/CommunityModules-deps.jar!/Functions.tla)
+Parsing file /tmp/tlc-9764496627608340908/Integers.tla (jar:file:/nix/store/8ikbfrcl0b40jazhyfw1z6sq6hgz3slx-tlaplus-jars-1.8.0/toolbox/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /home/serpentian/Programming/univer/two-phase-tlac/spec/TCommit.tla (file:/home/serpentian/Programming/univer/two-phase-tlac/tools/../spec/TCommit.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module Folds
+Semantic processing of module Functions
+Semantic processing of module FiniteSetsExt
+Semantic processing of module SequencesExt
+Semantic processing of module Bags
+Semantic processing of module Json
+Semantic processing of module IOUtils
+Semantic processing of module TCommit
+Semantic processing of module TwoPhase
+Semantic processing of module TVOperators
+Semantic processing of module TraceSpec
+Semantic processing of module TwoPhaseTrace
+Starting... (2026-02-26 17:47:44)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-02-26 17:47:44.
+<< "Failed matching the trace to (a prefix of) a behavior:",
+   [ tmState |-> <<[op |-> "Update", args |-> <<"done">>, path |-> <<>>]>>,
+     msgs |->
+         << [ op |-> "AddElement",
+              args |-> <<[type |-> "Commit"]>>,
+              path |-> <<>> ] >>,
+     event |-> "TMCommit",
+     logger |-> "f4e05d0f-7b37-69a0-0005-000048cad4e5" ],
+   "TLA+ debugger breakpoint hit count 9" >>  FALSE
+Error: Assumption line 64, col 5 to line 67, col 84 of module TraceSpec is false.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 0.0
+8 states generated, 8 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 8.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).
+Finished in 00s at (2026-02-26 17:47:44)
+End pipeline.
+=== TLC failed (pipeline exit code 10) on run #1 ===
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+{"msgs": [{"op": "AddElement", "path": [], "args": [{"type": "Prepared", "rm": "rm-0"}]}], "rmState": [{"op": "Update", "path": ["rm-0"], "args": ["prepared"]}], "event": "RMPrepare", "event_args": ["rm-0"], "logger": "6aac5d0f-aea8-69a0-0005-00001a1f4aa8"}
+{"tmPrepared": [{"op": "AddElement", "path": [], "args": ["rm-0"]}], "event": "TMRcvPrepared", "event_args": ["rm-0"], "logger": "f4e05d0f-7b37-69a0-0005-000048cad4e5"}
+{"msgs": [{"op": "AddElement", "path": [], "args": [{"type": "Prepared", "rm": "rm-1"}]}], "rmState": [{"op": "Update", "path": ["rm-1"], "args": ["prepared"]}], "event": "RMPrepare", "event_args": ["rm-1"], "logger": "86775d0f-b743-69a0-0005-00006c06a674"}
+{"tmPrepared": [{"op": "AddElement", "path": [], "args": ["rm-0"]}], "event": "TMRcvPrepared", "event_args": ["rm-0"], "logger": "f4e05d0f-7b37-69a0-0005-000048cad4e5"}
+{"tmPrepared": [{"op": "AddElement", "path": [], "args": ["rm-1"]}], "event": "TMRcvPrepared", "event_args": ["rm-1"], "logger": "f4e05d0f-7b37-69a0-0005-000048cad4e5"}
+{"msgs": [{"op": "AddElement", "path": [], "args": [{"type": "Prepared", "rm": "rm-2"}]}], "rmState": [{"op": "Update", "path": ["rm-2"], "args": ["prepared"]}], "event": "RMPrepare", "event_args": ["rm-2"], "logger": "63ca5d0f-4ea7-69a0-0005-000071ff43c8"}
+{"tmPrepared": [{"op": "AddElement", "path": [], "args": ["rm-0"]}], "event": "TMRcvPrepared", "event_args": ["rm-0"], "logger": "f4e05d0f-7b37-69a0-0005-000048cad4e5"}
+{"tmState": [{"op": "Update", "path": [], "args": ["done"]}], "msgs": [{"op": "AddElement", "path": [], "args": [{"type": "Commit"}]}], "event": "TMCommit", "logger": "f4e05d0f-7b37-69a0-0005-000048cad4e5"}
+{"rmState": [{"op": "Update", "path": ["rm-1"], "args": ["committed"]}], "event": "RMRcvCommitMsg", "event_args": ["rm-1"], "logger": "86775d0f-b743-69a0-0005-00006c06a674"}
+{"rmState": [{"op": "Update", "path": ["rm-0"], "args": ["committed"]}], "event": "RMRcvCommitMsg", "event_args": ["rm-0"], "logger": "6aac5d0f-aea8-69a0-0005-00001a1f4aa8"}
+{"rmState": [{"op": "Update", "path": ["rm-2"], "args": ["committed"]}], "event": "RMRcvCommitMsg", "event_args": ["rm-2"], "logger": "63ca5d0f-4ea7-69a0-0005-000071ff43c8"}
+{"msgs": [{"op": "AddElement", "path": [], "args": [{"type": "Prepared", "rm": "rm-3"}]}], "rmState": [{"op": "Update", "path": ["rm-3"], "args": ["prepared"]}], "event": "RMPrepare", "event_args": ["rm-3"], "logger": "cdfa5d0f-5214-69a0-0005-000063e3ede5"}
+{"rmState": [{"op": "Update", "path": ["rm-3"], "args": ["committed"]}], "event": "RMRcvCommitMsg", "event_args": ["rm-3"], "logger": "cdfa5d0f-5214-69a0-0005-000063e3ede5"}

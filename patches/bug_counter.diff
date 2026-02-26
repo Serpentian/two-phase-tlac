@@ -1,0 +1,24 @@
+diff --git a/src/transaction_manager.c b/src/transaction_manager.c
+index e178e5b..592b62e 100644
+--- a/src/transaction_manager.c
++++ b/src/transaction_manager.c
+@@ -18,15 +18,19 @@ static char *dupstr3(const char *s) {
+ 	return p;
+ }
+
++/*
+ static int str_in_list(char **arr, int n, const char *s) {
+ 	for (int i = 0; i < n; i++) {
+ 		if (strcmp(arr[i], s) == 0) return 1;
+ 	}
+ 	return 0;
+ }
++*/
+
+ static void prepared_add(TransactionManager *tm, const char *rm) {
++	/*
+ 	if (str_in_list(tm->prepared, tm->prepared_count, rm)) return;
++	*/
+
+ 	if (tm->prepared_count == tm->prepared_cap) {
+ 		int new_cap = tm->prepared_cap == 0 ? 8 : tm->prepared_cap * 2;
