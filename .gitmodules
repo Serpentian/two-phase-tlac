@@ -1,0 +1,3 @@
+[submodule "third-party/tlac"]
+	path = third-party/tlac
+	url = git@github.com:Serpentian/tlac.git

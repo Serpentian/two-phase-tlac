@@ -1,0 +1,1 @@
+../third-party/tlac/tools/tla_trace_validation.py
